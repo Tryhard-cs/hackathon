@@ -1,0 +1,39 @@
+📋 INSTRUCTIONS D'UTILISATION
+Étape 1: Sur votre PC (entraînement)
+bash
+# Exécutez le premier script pour générer les fichiers
+python extraire_meilleur_modele.py
+
+# Cela crée le dossier 'modele_raspberrypi/' avec tous les fichiers .pkl
+Étape 2: Transférez sur Raspberry Pi
+bash
+# Copiez tout le dossier 'modele_raspberrypi/' vers votre Raspberry Pi
+# Ainsi que le script 'utilisation_raspberrypi.py'
+Étape 3: Sur Raspberry Pi (utilisation)
+python
+from utilisation_raspberrypi import GestionnaireClimatisation
+
+# Initialisation (une seule fois)
+clim = GestionnaireClimatisation('modele_raspberrypi')
+
+# Utilisation simple - CE QUE VOUS DEMANDIEZ !
+puissance, consigne, cop = clim.generer_parametres_climatiseur(
+    temperature_out=35,  # Température extérieure
+    hour=14              # Heure
+)
+
+print(f"Puissance: {puissance} kW")
+print(f"Consigne: {consigne}°C")
+print(f"COP: {cop}")
+🎯 RÉSULTAT ATTENDU
+La fonction generer_parametres_climatiseur() retourne exactement ce que vous voulez :
+
+python
+{
+    'puissance_recommandee_kw': 4.25,
+    'temperature_consigne_c': 23,
+    'cop_estime': 2.5,
+    'mode_recommande': 'cooling',
+    'confiance': 'haute',
+    'economie_estimee_dt_par_heure': 0.268
+}

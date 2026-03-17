@@ -1,0 +1,6 @@
+hour,dayofweek,month,is_weekend,is_ramadan,temperature_out,humidity_out,pressure_out,wind_speed,cloud_cover,solar_radiation,temperature_in,humidity_in,co2_level,window_open,door_open,floor_area_m2,year_built,floor_level,is_peak,season_encoded,building_type_encoded,wall_insulation_encoded,window_type_encoded,hvac_power_kw_real
+8,2,9,0,0,20.6,68.2,1017.3,5.0,5,149.2,22.3,53.5,752,0,0,248,1981,4,1,0,0,1,0,0.27
+12,2,8,0,0,28.6,60.6,1019.1,3.5,4,312.4,24.2,53.8,761,0,0,53,1997,3,1,1,2,0,2,0.0
+14,6,9,1,0,27.7,59.9,1017.4,2.6,6,269.0,22.7,53.4,475,0,0,52,2008,4,1,0,2,1,0,0.0
+18,6,11,1,0,24.8,66.9,1019.9,3.6,4,0.0,23.1,59.7,420,0,0,141,1995,2,0,0,3,2,1,0.4
+7,0,5,0,0,17.4,70.7,1019.1,8.0,4,85.0,19.9,67.3,423,0,0,149,2013,1,0,3,3,2,1,0.0

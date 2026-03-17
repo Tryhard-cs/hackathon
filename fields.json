@@ -1,0 +1,61 @@
+# --- TEMPORAL CONTEXT (Le "Quand") ---
+# Permet de corréler la consommation avec les périodes de la journée
+timestamp,                  # ISO 8601 string
+hour,                       # 0-23
+dayofweek,                  # 0 (Lundi) - 6 (Dimanche)
+month,                      # 1-12
+year,                       # 2026
+is_weekend,                 # Boolean
+is_holiday,                 # Boolean (Calendrier Tunisien)
+
+# --- LOCAL SPECIFICS (Le contexte Tunisien) ---
+# Facteurs d'influence majeurs sur l'occupation et le comportement thermique
+is_ramadan,                 # Boolean (Crucial pour les horaires de fac en Tunisie)
+season,                     # Summer, Winter, Spring, Autumn
+
+# --- SPATIAL HIERARCHY (Le "Où") ---
+# Localisation précise dans l'infrastructure de la fac
+building_id,                # ex: "ENIT_BLOC_A"
+zone_id,                    # ex: "AMPHI_1"
+building_type,              # ex: "Education"
+floor_level,                # Étage (influence l'exposition thermique)
+floor_area_m2,              # Surface pour calcul de ratio W/m2
+
+# --- EXTERNAL ENVIRONMENT (Météo) ---
+# Données météo récupérées via API externe (ex: OpenWeather)
+temperature_out,            # Celsius
+humidity_out,               # %
+pressure_out,               # hPa
+wind_speed,                 # km/h
+wind_direction,             # Degrés
+cloud_cover,                # %
+solar_radiation,            # W/m2
+precipitation,              # mm
+
+# --- INDOOR MONITORING (Capteurs RPi) ---
+# Données en temps réel provenant directement de ta Raspberry Pi
+temperature_in,             # Celsius
+humidity_in,                # %
+co2_level,                  # ppm (Indicateur de qualité d'air et de présence)
+lighting_lux,               # Intensité lumineuse (Lux)
+window_open,                # Boolean
+door_open,                  # Boolean (Le "trigger" principal pour l'IA)
+
+# --- OCCUPANCY & BEHAVIOR (Activité humaine) ---
+# Analyse de la présence dans la zone
+occupancy_detected,         # Boolean (Capteur PIR)
+occupancy_count,            # Estimation via IA ou capteur
+scheduled_occupancy,        # Nombre d'étudiants théorique (Emploi du temps)
+    
+# --- HVAC SYSTEM STATE (État de la Clim) ---
+# Données de contrôle et de performance du climatiseur
+hvac_setpoint_c,            # Température de consigne (ex: 21°C)
+hvac_mode,                  # Cooling, Heating, Fan, OFF
+hvac_power_kw,              # Consommation réelle instantanée
+
+# --- ECONOMIC IMPACT (Le "Combien") ---
+# Conversion de la data technique en data business pour le Pitch
+energy_price_dt_per_kwh,    # Prix actuel de la STEG (Dinars Tunisiens)
+wall_insulation,            # Type d'isolation (Paramètre statique)
+window_type,                # Simple/Double vitrage (Paramètre statique)
+year_built                  # Âge du bâtiment (Inertie thermique)
